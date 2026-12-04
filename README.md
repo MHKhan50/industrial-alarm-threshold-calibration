@@ -27,3 +27,7 @@ Use `/opt/homebrew/bin/python3.11` instead of `python3` if preferred.
 
 ## Research roadmap
 Expand scenarios with noise, drift, and sensor dropout; create expert-reviewed labels; compare threshold, classical ML, retrieval-augmented, and multi-agent methods; evaluate macro-F1, critical-fault recall, false-negative rate, calibration, abstention, latency, and cost. Current six-case synthetic results are smoke tests, not industrial validation.
+
+## Status
+
+Version 0.1.0, research prototype. 5 tests pass. Telemetry is synthetic and the code never connects to real control systems.
