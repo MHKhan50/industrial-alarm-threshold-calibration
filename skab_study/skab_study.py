@@ -124,6 +124,8 @@ def summarise(df: pd.DataFrame, n_boot=2000, seed=0):
             fa = g.pivot(index="experiment", columns="calibration", values="false_alarm_rate")
             s["false_alarm_global_over_10pct"] = int((fa["global"] > 0.10).sum())
         out[k] = s
+    e = df.drop_duplicates("experiment")
+    out["always_alarm_f1"] = float((2 * e.fault_share / (1 + e.fault_share)).mean())   # alarm on every point
     return out
 
 
@@ -138,12 +140,14 @@ def figure(df: pd.DataFrame, out: Path):
         ax[0].bar(x + (i - .5) * w, [g.f1.mean()[k] for k in kinds], w - .03, color=col[cal],
                   label="healthy run (global)" if cal == "global" else "first 400 s of the run (local)")
         ax[1].bar(x + (i - .5) * w, [g.false_alarm_rate.mean()[k] for k in kinds], w - .03, color=col[cal])
-    ax[0].set_title("Mean F1 over 34 experiments"); ax[1].set_title("Mean false-alarm rate on normal points")
-    ax[1].axhline(0.01, color="#7cc96f", ls="--", lw=1.5, label="1% target of the threshold"); ax[1].legend(frameon=False, fontsize=8)
+    e = df.drop_duplicates("experiment"); base = float((2 * e.fault_share / (1 + e.fault_share)).mean())
+    ax[0].axhline(base, color="#7cc96f", ls="--", lw=1.5, label=f"alarm on every point ({base:.2f})")
+    ax[0].set_title("Mean F1 over 34 experiments"); ax[0].set_ylim(0, 1); ax[1].set_title("Mean false-alarm rate on normal points")
+    ax[1].axhline(0.01, color="#7cc96f", ls="--", lw=1.5, label="1% target of the threshold"); ax[1].legend(frameon=False, fontsize=8, loc="upper right")
     for a in ax:
         a.set_xticks(x, [names[k] for k in kinds], fontsize=9); a.spines[["top", "right"]].set_visible(False)
         a.grid(axis="y", alpha=.3); a.set_axisbelow(True)
-    ax[0].legend(frameon=False, fontsize=8)
+    ax[0].legend(frameon=False, fontsize=8, loc="upper left"); ax[1].set_ylim(0, 1.15)
     fig.tight_layout(); fig.savefig(out / "skab_calibration.png", dpi=150)
 
 
@@ -157,7 +161,8 @@ def main(argv=None):
     s = {"n_experiments": int(df.experiment.nunique()), "files": sorted(data), "detectors": summarise(df)}
     (out / "summary.json").write_text(json.dumps(s, indent=1))
     figure(df, out)
-    print(json.dumps({k: {c: round(v[c]["f1"], 3) for c in ("global", "local") if c in v} for k, v in s["detectors"].items()}, indent=1))
+    print(json.dumps({k: {c: round(v[c]["f1"], 3) for c in ("global", "local") if c in v}
+                      for k, v in s["detectors"].items() if isinstance(v, dict)}, indent=1))
 
 
 if __name__ == "__main__":
