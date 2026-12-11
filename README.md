@@ -31,3 +31,9 @@ Expand scenarios with noise, drift, and sensor dropout; create expert-reviewed l
 ## Status
 
 Version 0.1.0, research prototype. 5 tests pass. Telemetry is synthetic and the code never connects to real control systems.
+
+## Real-data study: SKAB pump rig, alarm calibration (in progress)
+`skab_study/` uses the Skoltech Anomaly Benchmark (a real water-circulation test rig, 8 sensors, 34 labelled fault
+experiments plus one healthy run; read from GitHub at run time, not stored here). Question: should an alarm threshold
+be set on a separate healthy run, or on the first minutes of the same run? Detectors: max z-score, Hotelling T²,
+isolation forest, PCA residual. Kaggle (CPU, Internet on): `notebooks/skab_study_cpu.ipynb`.
