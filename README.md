@@ -1,5 +1,7 @@
 # PlantGuard: Industrial Fault Triage AgentBench
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25127349.svg)](https://doi.org/10.5281/zenodo.25127349)
+
 Version `0.2.0`
 
 A reproducible Agentic AI research prototype for industrial equipment fault triage using synthetic telemetry. Five agents perform signal triage, evidence retrieval, risk assessment, maintenance-priority planning, and safety auditing.
