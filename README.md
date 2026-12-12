@@ -1,4 +1,4 @@
-# PlantGuard: Industrial Fault Triage AgentBench
+# Industrial Alarm Threshold Calibration (SKAB), with the PlantGuard fault-triage prototype
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25127349.svg)](https://doi.org/10.5281/zenodo.25127349)
 
