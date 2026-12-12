@@ -11,7 +11,7 @@ Does a decomposed multi-agent workflow improve traceability and safety-gated tri
 All sensor readings and maintenance records are synthetic. This project does not connect to PLC, SCADA, industrial control systems, or real equipment. It issues no machine commands and does not replace qualified maintenance personnel. Outputs are advisory research results only.
 
 ## macOS / VS Code setup
-Clone the repository, open the `industrial-fault-triage-agentbench` folder in VS Code, then run:
+Clone the repository, open the `industrial-alarm-threshold-calibration` folder in VS Code, then run:
 
 ```bash
 python3 -m venv .venv
