@@ -1,6 +1,6 @@
 # PlantGuard: Industrial Fault Triage AgentBench
 
-Version `0.1.0`
+Version `0.2.0`
 
 A reproducible Agentic AI research prototype for industrial equipment fault triage using synthetic telemetry. Five agents perform signal triage, evidence retrieval, risk assessment, maintenance-priority planning, and safety auditing.
 
@@ -30,7 +30,7 @@ Expand scenarios with noise, drift, and sensor dropout; create expert-reviewed l
 
 ## Status
 
-Version 0.1.0, research prototype. 5 tests pass. Telemetry is synthetic and the code never connects to real control systems.
+Version 0.2.0: research prototype plus a real-data study on SKAB. 7 tests pass. The prototype's telemetry is synthetic, and no code connects to real control systems.
 
 ## Real-data study: SKAB pump rig, alarm calibration
 `skab_study/` uses the Skoltech Anomaly Benchmark (a real water-circulation test rig, 8 sensors, 34 labelled fault

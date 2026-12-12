@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "Alarm thresholds on a real pump rig: healthy-run versus in-run calibration (SKAB)"
+abstract: "On 34 labelled fault experiments from the SKAB water-circulation rig, alarm thresholds set on a separate healthy run flagged 85-90% of normal points; calibrating on the first minutes of each run reduced but did not remove false alarms. Includes a synthetic multi-agent fault-triage prototype."
+version: 0.2.0
+date-released: 2026-12-12
+type: software
+license: MIT
+repository-code: "https://github.com/MHKhan50/industrial-fault-triage-agentbench"
+authors:
+  - family-names: Hussain
+    given-names: Muzammal
+    affiliation: "Independent researcher, Glasgow, United Kingdom"
+    orcid: "https://orcid.org/0009-0001-2570-5686"
+keywords:
+  - anomaly detection
+  - industrial sensors
+  - alarm calibration
+  - SKAB
+  - fault triage

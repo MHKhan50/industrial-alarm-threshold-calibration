@@ -15,4 +15,5 @@ plantguard = "plantguard_agentbench.cli:main"
 [tool.setuptools.packages.find]
 where = ["src"]
 [tool.pytest.ini_options]
-testpaths = ["tests"]
+testpaths = ["tests", "skab_study"]
+pythonpath = ["src", "skab_study"]
