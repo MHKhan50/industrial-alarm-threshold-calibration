@@ -6,7 +6,7 @@ version: 0.2.0
 date-released: 2026-12-12
 type: software
 license: MIT
-repository-code: "https://github.com/MHKhan50/industrial-fault-triage-agentbench"
+repository-code: "https://github.com/MHKhan50/industrial-alarm-threshold-calibration"
 authors:
   - family-names: Hussain
     given-names: Muzammal
