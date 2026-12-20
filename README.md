@@ -71,3 +71,9 @@ every point already reaches F1 0.69.
 
 Status: complete for this question. The synthetic five-agent triage prototype above is unchanged; a real triage
 system would need thresholds that are re-estimated during operation, which these results argue for.
+
+## Authors
+
+**Muzammal Hussain**
+
+Software engineer, data scientist and AI researcher based in Glasgow, United Kingdom (ORCID: [0009-0001-2570-5686](https://orcid.org/0009-0001-2570-5686)).
