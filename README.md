@@ -1,6 +1,7 @@
 # Industrial Alarm Threshold Calibration (SKAB), with the PlantGuard fault-triage prototype
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25127349.svg)](https://doi.org/10.5281/zenodo.25127349)
+[![tests](https://github.com/MHKhan50/industrial-alarm-threshold-calibration/actions/workflows/tests.yml/badge.svg)](https://github.com/MHKhan50/industrial-alarm-threshold-calibration/actions/workflows/tests.yml)
 
 Version `0.2.0`
 
