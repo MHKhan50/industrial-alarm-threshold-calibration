@@ -7,33 +7,7 @@ Version `0.2.0`
 
 A reproducible Agentic AI research prototype for industrial equipment fault triage using synthetic telemetry. Five agents perform signal triage, evidence retrieval, risk assessment, maintenance-priority planning, and safety auditing.
 
-## Research question
-Does a decomposed multi-agent workflow improve traceability and safety-gated triage compared with a threshold-only baseline on controlled synthetic scenarios?
-
-## Safety boundary
-All sensor readings and maintenance records are synthetic. This project does not connect to PLC, SCADA, industrial control systems, or real equipment. It issues no machine commands and does not replace qualified maintenance personnel. Outputs are advisory research results only.
-
-## macOS / VS Code setup
-Clone the repository, open the `industrial-alarm-threshold-calibration` folder in VS Code, then run:
-
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install --upgrade pip
-python -m pip install -e ".[dev]"
-pytest -q
-plantguard demo
-plantguard benchmark --output reports/benchmark.json
-```
-
-Use `/opt/homebrew/bin/python3.11` instead of `python3` if preferred.
-
-## Research roadmap
-Expand scenarios with noise, drift, and sensor dropout; create expert-reviewed labels; compare threshold, classical ML, retrieval-augmented, and multi-agent methods; evaluate macro-F1, critical-fault recall, false-negative rate, calibration, abstention, latency, and cost. Current six-case synthetic results are smoke tests, not industrial validation.
-
-## Status
-
-Version 0.2.0: research prototype plus a real-data study on SKAB. 7 tests pass. The prototype's telemetry is synthetic, and no code connects to real control systems.
+**Main finding (real data):** A threshold set on the separate healthy run is useless here.
 
 ## Real-data study: SKAB pump rig, alarm calibration
 `skab_study/` uses the Skoltech Anomaly Benchmark (a real water-circulation test rig, 8 sensors, 34 labelled fault
@@ -72,6 +46,36 @@ every point already reaches F1 0.69.
 
 Status: complete for this question. The synthetic five-agent triage prototype above is unchanged; a real triage
 system would need thresholds that are re-estimated during operation, which these results argue for.
+
+## Safety boundary
+All sensor readings and maintenance records are synthetic. This project does not connect to PLC, SCADA, industrial control systems, or real equipment. It issues no machine commands and does not replace qualified maintenance personnel. Outputs are advisory research results only.
+
+## macOS / VS Code setup
+Clone the repository, open the `industrial-alarm-threshold-calibration` folder in VS Code, then run:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install -e ".[dev]"
+pytest -q
+plantguard demo
+plantguard benchmark --output reports/benchmark.json
+```
+
+Use `/opt/homebrew/bin/python3.11` instead of `python3` if preferred.
+
+## Limitations
+
+- **Prototype:** The prototype's telemetry is synthetic, and no code connects to real control systems.
+
+## Roadmap
+
+Open questions:
+
+Does a decomposed multi-agent workflow improve traceability and safety-gated triage compared with a threshold-only baseline on controlled synthetic scenarios?
+
+Expand scenarios with noise, drift, and sensor dropout; create expert-reviewed labels; compare threshold, classical ML, retrieval-augmented, and multi-agent methods; evaluate macro-F1, critical-fault recall, false-negative rate, calibration, abstention, latency, and cost. Current six-case synthetic results are smoke tests, not industrial validation.
 
 ## Authors
 
